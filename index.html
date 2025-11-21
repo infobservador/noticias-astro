@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noticias de Astronomía</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    line-height: 1.6;
+  }
+  .noticia {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+  }
+  h2 {
+    color: #003366;
+  }
+</style>
+</head>
+<body>
+
+<h1>Últimas noticias de astronomía (en castellano)</h1>
+<p>Actualizado automáticamente todos los días.</p>
+
+<div id="noticias">Cargando noticias...</div>
+
+<script>
+async function cargarNoticias() {
+  try {
+    const resp = await fetch("TU_URL_DE_SCRIPT_AQUI");
+    const data = await resp.json();
+    
+    let html = "";
+    data.forEach(noticia => {
+      html += `
+        <div class="noticia">
+          <h2>${noticia.titulo}</h2>
+          <p>${noticia.descripcion}</p>
+          <a href="${noticia.link}" target="_blank">Leer más</a>
+        </div>
+      `;
+    });
+
+    document.getElementById("noticias").innerHTML = html;
+
+  } catch (e) {
+    document.getElementById("noticias").innerHTML = 
+      "Error al cargar noticias.";
+  }
+}
+
+cargarNoticias();
+</script>
+
+</body>
+</html>
